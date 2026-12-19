@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+   3TN theme tokens. The admin Theme editor overrides these at runtime
+   by setting the same variables on :root (see store/themeStore.js).
+------------------------------------------------------------------- */
+:root {
+  --brand-blue: #2a5fe4;
+  --brand-gold: #f4d21c;
+  --navy-800: #11183b;
+  --navy-700: #192350;
+  --navy-900: #050d2d;
+  --white: #ffffff;
+  --offwhite: #f8f8f8;
+  --muted: #b8b8c8;
+
+  --font-display: 'Poppins';
+  --font-body: 'Poppins';
+  --radius-card: 24px;
+  --btn-radius: 9999px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-body text-navy-800 antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand-blue);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-eyebrow;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3 text-sm font-semibold uppercase tracking-wider transition duration-500 ease-luxe disabled:opacity-50;
+    border-radius: var(--btn-radius);
+  }
+  .field {
+    @apply w-full rounded-xl border border-navy-800/15 bg-white px-4 py-2.5 text-sm text-navy-800 outline-none transition focus:border-brand-blue;
+  }
+  .skeleton {
+    @apply animate-pulse rounded-card bg-navy-800/10;
+  }
+  .btn-primary {
+    @apply btn bg-brand-blue text-white hover:brightness-110;
+  }
+  .btn-gold {
+    @apply btn bg-brand-gold text-navy-900 hover:brightness-105;
+  }
+  .btn-outline {
+    @apply btn border border-current bg-transparent hover:bg-white/10;
+  }
+  .section-title {
+    @apply font-display text-3xl font-extrabold uppercase leading-tight sm:text-5xl;
+  }
+  /* Sanitized rich text (product descriptions, CMS pages) */
+  .prose-3tn h2, .prose-3tn h3, .prose-3tn h4 { @apply mb-2 mt-6 font-display font-bold uppercase tracking-wide; }
+  .prose-3tn p { @apply mb-4 leading-relaxed; }
+  .prose-3tn ul { @apply mb-4 list-disc pl-5; }
+  .prose-3tn ol { @apply mb-4 list-decimal pl-5; }
+  .prose-3tn a { @apply text-brand-blue underline; }
+  .prose-3tn blockquote { @apply border-l-2 border-brand-gold pl-4 italic; }
+  .hairline {
+    @apply border border-navy-800/10;
+  }
+}

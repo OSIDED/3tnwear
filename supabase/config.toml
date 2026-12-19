@@ -1,0 +1,21 @@
+project_id = "3tn"
+
+# The webhook is called by Paystack (no Supabase JWT). It is protected by the
+# HMAC-SHA512 x-paystack-signature check instead.
+[functions.paystack-webhook]
+verify_jwt = false
+
+# Called from the browser by anonymous visitors (anon key is enough) and
+# protected by rate limits, Zod validation and Turnstile.
+[functions.create-checkout]
+verify_jwt = true
+[functions.verify-payment]
+verify_jwt = true
+[functions.track-order]
+verify_jwt = true
+[functions.public-forms]
+verify_jwt = true
+[functions.send-email]
+verify_jwt = true
+[functions.admin-actions]
+verify_jwt = true
