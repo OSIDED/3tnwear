@@ -57,9 +57,17 @@ export default function MusicPlayer() {
     function cleanup() {
       events.forEach((e) => window.removeEventListener(e, start));
     }
-    start(); // may be blocked: then wait for the first interaction
     events.forEach((e) => window.addEventListener(e, start, { passive: true }));
+    // Wait until the page has finished loading so the song never competes with the page itself.
+    let t;
+    const first = () => {
+      t = setTimeout(start, 1500);
+    };
+    if (document.readyState === "complete") first();
+    else window.addEventListener("load", first, { once: true });
     return () => {
+      clearTimeout(t);
+      window.removeEventListener("load", first);
       if (!done) cleanup();
     };
   }, [src, off, m?.volume]); // eslint-disable-line
@@ -83,7 +91,7 @@ export default function MusicPlayer() {
         ref={audio}
         src={src}
         loop
-        preload="auto"
+        preload="none"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       />

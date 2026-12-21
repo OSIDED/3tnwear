@@ -51,7 +51,18 @@ export default function Navbar() {
           className="font-display text-2xl font-extrabold tracking-[0.18em]"
           aria-label={`${brand} home`}
         >
-          {logo ? <img src={logo} alt={brand} className="h-8 w-auto" /> : brand}
+          {logo ? (
+            <img
+              src={logo}
+              alt={brand}
+              height="32"
+              fetchPriority="high"
+              decoding="async"
+              className="h-8 w-auto"
+            />
+          ) : (
+            brand
+          )}
         </Link>
         <ul className="hidden items-center gap-9 md:flex">
           {items.map((l) => (
